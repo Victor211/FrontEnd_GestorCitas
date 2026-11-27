@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Box, Stack, TextField } from "@mui/material";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
+import { MoneyField } from "../../../components/forms/MoneyField";
 import {
   HEX_COLOR_REGEX,
   serviceSchema,
@@ -21,6 +22,7 @@ export function ServiceForm({
   disabled = false,
 }: ServiceFormProps) {
   const {
+    control,
     register,
     handleSubmit,
     watch,
@@ -81,16 +83,24 @@ export function ServiceForm({
           fullWidth
           required
         />
-        <TextField
-          {...register("price", { valueAsNumber: true })}
-          label="Precio (₲)"
-          type="number"
-          slotProps={{ htmlInput: { min: 0, step: 100 } }}
-          error={!!errors.price}
-          helperText={errors.price?.message}
-          disabled={disabled}
-          fullWidth
-          required
+        <Controller
+          name="price"
+          control={control}
+          render={({ field }) => (
+            <MoneyField
+              name={field.name}
+              value={field.value}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+              inputRef={field.ref}
+              label="Precio (₲)"
+              error={!!errors.price}
+              helperText={errors.price?.message}
+              disabled={disabled}
+              fullWidth
+              required
+            />
+          )}
         />
       </Box>
       <Stack direction="row" spacing={1.5} sx={{ alignItems: "flex-start" }}>
