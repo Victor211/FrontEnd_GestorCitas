@@ -53,7 +53,7 @@ export function CustomersToolbar({
         variant="outlined"
         startIcon={<PhoneOutlinedIcon />}
         onClick={onPhoneSearchClick}
-        sx={{ whiteSpace: "nowrap" }}
+        sx={{ whiteSpace: "nowrap", flexShrink: 0 }}
       >
         Buscar por teléfono
       </Button>
@@ -61,7 +61,7 @@ export function CustomersToolbar({
         variant="contained"
         startIcon={<AddIcon />}
         onClick={onCreateClick}
-        sx={{ whiteSpace: "nowrap" }}
+        sx={{ whiteSpace: "nowrap", flexShrink: 0 }}
       >
         Nuevo cliente
       </Button>

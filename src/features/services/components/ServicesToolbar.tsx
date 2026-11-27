@@ -61,7 +61,7 @@ export function ServicesToolbar({
         variant="contained"
         startIcon={<AddIcon />}
         onClick={onCreateClick}
-        sx={{ whiteSpace: "nowrap" }}
+        sx={{ whiteSpace: "nowrap", flexShrink: 0 }}
       >
         Nuevo servicio
       </Button>
