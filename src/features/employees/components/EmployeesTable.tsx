@@ -16,6 +16,8 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
+import { useBusinessLabels } from "../../business/useBusinessLabels";
+import { formatPersonName } from "../../business/formatPersonName";
 import { getInitials } from "../../../utils/getInitials";
 import type { Employee } from "../types/employee.types";
 import { EmployeeServicesChips } from "./EmployeeServicesChips";
@@ -29,22 +31,23 @@ interface EmployeesTableProps {
 }
 
 export function EmployeesTable({ employees, onEdit, onDeactivate, onActivate, onPermanentDelete }: EmployeesTableProps) {
+  const labels = useBusinessLabels();
   return (
     <TableContainer sx={{ display: { xs: "none", md: "block" } }}>
-      <Table aria-label="Empleados">
+      <Table aria-label={labels.employee.Many}>
         <TableHead>
           <TableRow>
-            <TableCell>Empleado</TableCell>
+            <TableCell>{labels.employee.One}</TableCell>
             <TableCell>Teléfono</TableCell>
             <TableCell>Email</TableCell>
-            <TableCell>Servicios</TableCell>
+            <TableCell>{labels.service.Many}</TableCell>
             <TableCell>Estado</TableCell>
             <TableCell align="right">Acciones</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
           {employees.map((employee) => {
-            const fullName = `${employee.firstName} ${employee.lastName}`;
+            const fullName = formatPersonName(employee.firstName, employee.lastName);
             return (
               <TableRow key={employee.id} hover>
                 <TableCell>
@@ -85,7 +88,7 @@ export function EmployeesTable({ employees, onEdit, onDeactivate, onActivate, on
                 <TableCell align="right">
                   {employee.active ? (
                       <>
-                        <Tooltip title="Editar empleado">
+                        <Tooltip title={`Editar ${labels.employee.one}`}>
                           <IconButton
                             aria-label={`Editar ${fullName}`}
                             onClick={() => onEdit(employee)}
@@ -94,7 +97,7 @@ export function EmployeesTable({ employees, onEdit, onDeactivate, onActivate, on
                             <EditOutlinedIcon fontSize="small" />
                           </IconButton>
                         </Tooltip>
-                        <Tooltip title="Desactivar empleado">
+                        <Tooltip title={`Desactivar ${labels.employee.one}`}>
                           <IconButton
                             aria-label={`Desactivar ${fullName}`}
                             onClick={() => onDeactivate(employee)}
@@ -105,7 +108,7 @@ export function EmployeesTable({ employees, onEdit, onDeactivate, onActivate, on
                         </Tooltip>
                       </>
                     ) : (
-                      <Tooltip title="Activar empleado">
+                      <Tooltip title={`Activar ${labels.employee.one}`}>
                         <IconButton
                           aria-label={`Activar ${fullName}`}
                           onClick={() => onActivate(employee)}

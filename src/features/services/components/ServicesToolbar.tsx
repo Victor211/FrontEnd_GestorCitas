@@ -3,6 +3,7 @@ import ClearIcon from "@mui/icons-material/Clear";
 import SearchIcon from "@mui/icons-material/Search";
 import { Button, IconButton, InputAdornment, Stack, TextField } from "@mui/material";
 import { StatusFilterToggle } from "../../../components/common/StatusFilterToggle";
+import { useBusinessLabels } from "../../business/useBusinessLabels";
 import type { StatusFilter } from "../../../utils/statusFilter";
 
 interface ServicesToolbarProps {
@@ -22,6 +23,7 @@ export function ServicesToolbar({
   onStatusFilterChange,
   onCreateClick,
 }: ServicesToolbarProps) {
+  const labels = useBusinessLabels();
   return (
     <Stack
       direction={{ xs: "column", sm: "row" }}
@@ -34,7 +36,7 @@ export function ServicesToolbar({
         placeholder="Buscar por nombre..."
         size="small"
         fullWidth
-        aria-label="Buscar servicios por nombre"
+        aria-label={`Buscar ${labels.service.many} por nombre`}
         slotProps={{
           input: {
             startAdornment: (
@@ -55,7 +57,7 @@ export function ServicesToolbar({
       <StatusFilterToggle
         value={statusFilter}
         onChange={onStatusFilterChange}
-        label="Filtrar servicios por estado"
+        label={`Filtrar ${labels.service.many} por estado`}
       />
       <Button
         variant="contained"
@@ -63,7 +65,7 @@ export function ServicesToolbar({
         onClick={onCreateClick}
         sx={{ whiteSpace: "nowrap", flexShrink: 0 }}
       >
-        Nuevo servicio
+        Nuevo {labels.service.one}
       </Button>
     </Stack>
   );

@@ -7,6 +7,7 @@ import { EmptyState } from "../../../components/common/EmptyState";
 import { ErrorAlert } from "../../../components/feedback/ErrorAlert";
 import { SuccessSnackbar } from "../../../components/feedback/SuccessSnackbar";
 import { PageHeader } from "../../../components/layout/PageHeader";
+import { useBusinessLabels } from "../../business/useBusinessLabels";
 import { useEmployees } from "../../employees/hooks/useEmployees";
 import type { Employee } from "../../employees/types/employee.types";
 import { ROUTES } from "../../../routes/paths";
@@ -35,6 +36,7 @@ const INITIAL_DIALOG_STATE: ScheduleDialogState = {
 };
 
 export function SchedulesPage() {
+  const labels = useBusinessLabels();
   const navigate = useNavigate();
   const employeesQuery = useEmployees(EMPLOYEES_SELECTOR_PARAMS);
   const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(null);
@@ -81,7 +83,7 @@ export function SchedulesPage() {
     <>
       <PageHeader
         title="Horarios"
-        description="Definí los horarios de atención y disponibilidad de cada empleado."
+        description={`Definí los horarios de atención y disponibilidad de cada ${labels.employee.one}.`}
       />
 
       {employeesQuery.isPending && (
@@ -90,7 +92,7 @@ export function SchedulesPage() {
 
       {employeesQuery.isError && (
         <ErrorAlert
-          title="No se pudieron cargar los empleados"
+          title={`No se pudieron cargar los ${labels.employee.many}`}
           error={employeesQuery.error}
           onRetry={() => void employeesQuery.refetch()}
           isRetrying={employeesQuery.isFetching}
@@ -100,9 +102,9 @@ export function SchedulesPage() {
       {employeesQuery.isSuccess && activeEmployees.length === 0 && (
         <EmptyState
           icon={<BadgeOutlinedIcon sx={{ fontSize: 36 }} color="disabled" />}
-          title="No hay empleados disponibles"
-          description="Creá un empleado activo para poder definir sus horarios."
-          actionLabel="Ir a empleados"
+          title={`No hay ${labels.employee.many} disponibles`}
+          description={`Creá un ${labels.employee.one} activo para poder definir sus horarios.`}
+          actionLabel={`Ir a ${labels.employee.many}`}
           onAction={() => navigate(ROUTES.EMPLOYEES)}
         />
       )}
@@ -118,7 +120,7 @@ export function SchedulesPage() {
           {!selectedEmployee && (
             <EmptyState
               icon={<ScheduleOutlinedIcon sx={{ fontSize: 36 }} color="disabled" />}
-              title="Seleccioná un empleado para gestionar sus horarios"
+              title={`Seleccioná un ${labels.employee.one} para gestionar sus horarios`}
             />
           )}
 

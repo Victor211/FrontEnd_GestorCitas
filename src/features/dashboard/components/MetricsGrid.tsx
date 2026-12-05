@@ -4,6 +4,7 @@ import EventOutlinedIcon from "@mui/icons-material/EventOutlined";
 import PeopleAltOutlinedIcon from "@mui/icons-material/PeopleAltOutlined";
 import { Box } from "@mui/material";
 import { ROUTES } from "../../../routes/paths";
+import { useBusinessLabels } from "../../business/useBusinessLabels";
 import type { DashboardResponse } from "../types/dashboard.types";
 import { MetricCard } from "./MetricCard";
 
@@ -12,6 +13,7 @@ interface MetricsGridProps {
 }
 
 export function MetricsGrid({ data }: MetricsGridProps) {
+  const labels = useBusinessLabels();
   const metrics = [
     {
       id: "today",
@@ -32,17 +34,17 @@ export function MetricsGrid({ data }: MetricsGridProps) {
     {
       id: "employees",
       icon: BadgeOutlinedIcon,
-      title: "Empleados activos",
+      title: `${labels.employee.Many} activos`,
       value: data.activeEmployees,
-      actionLabel: "Ver empleados",
+      actionLabel: `Ver ${labels.employee.many}`,
       to: ROUTES.EMPLOYEES,
     },
     {
       id: "services",
       icon: DesignServicesOutlinedIcon,
-      title: "Servicios activos",
+      title: `${labels.service.Many} activos`,
       value: data.activeServices,
-      actionLabel: "Ver servicios",
+      actionLabel: `Ver ${labels.service.many}`,
       to: ROUTES.SERVICES,
     },
   ];

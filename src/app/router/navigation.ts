@@ -8,6 +8,10 @@ import PeopleAltOutlinedIcon from "@mui/icons-material/PeopleAltOutlined";
 import ScheduleOutlinedIcon from "@mui/icons-material/ScheduleOutlined";
 import ManageAccountsOutlinedIcon from "@mui/icons-material/ManageAccountsOutlined";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
+import { useMemo } from "react";
+import { useAuth } from "../../features/auth/hooks/useAuth";
+import type { BusinessLabels } from "../../features/business/businessLabels";
+import { useBusinessLabels } from "../../features/business/useBusinessLabels";
 import { ROUTES } from "../../routes/paths";
 
 export interface NavigationItemConfig {
@@ -16,6 +20,8 @@ export interface NavigationItemConfig {
   path: string;
   icon: SvgIconComponent;
   breadcrumb: string;
+  /** Sustantivo que cambia según el tipo de negocio; reemplaza label y breadcrumb. */
+  noun?: keyof Pick<BusinessLabels, "employee" | "service">;
   /** Roles con acceso. Si se omite, cualquier usuario autenticado. */
   allowedRoles?: string[];
 }
@@ -51,6 +57,7 @@ export const navigationItems: NavigationItemConfig[] = [
     path: ROUTES.SERVICES,
     icon: DesignServicesOutlinedIcon,
     breadcrumb: "Servicios",
+    noun: "service",
   },
   {
     id: "employees",
@@ -58,6 +65,7 @@ export const navigationItems: NavigationItemConfig[] = [
     path: ROUTES.EMPLOYEES,
     icon: BadgeOutlinedIcon,
     breadcrumb: "Empleados",
+    noun: "employee",
   },
   {
     id: "customers",
@@ -96,3 +104,21 @@ export const navigationItems: NavigationItemConfig[] = [
     breadcrumb: "Configuración",
   },
 ];
+
+/** Ítems de navegación con los textos del tipo de negocio y filtrados por rol. */
+export function useNavigationItems(): NavigationItemConfig[] {
+  const { user } = useAuth();
+  const labels = useBusinessLabels();
+  const role = user?.role;
+  return useMemo(
+    () =>
+      navigationItems
+        .filter((item) => canAccessNavigationItem(item, role))
+        .map((item) =>
+          item.noun
+            ? { ...item, label: labels[item.noun].Many, breadcrumb: labels[item.noun].Many }
+            : item,
+        ),
+    [labels, role],
+  );
+}

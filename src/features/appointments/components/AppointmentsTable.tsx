@@ -18,6 +18,9 @@ import {
   formatAppointmentDate,
   formatAppointmentTimeRange,
 } from "../../dashboard/utils/formatDashboardDate";
+import { useBusinessLabels } from "../../business/useBusinessLabels";
+import { formatRentalUnits } from "../../business/rentalUnits";
+import { formatServicePrice } from "../../services/utils/formatters";
 import type { Appointment } from "../types/appointment.types";
 import { getAppointmentStatusRules } from "../utils/statusRules";
 
@@ -36,6 +39,7 @@ export function AppointmentsTable({
   onChangeStatus,
   onCancel,
 }: AppointmentsTableProps) {
+  const labels = useBusinessLabels();
   return (
     <TableContainer sx={{ display: { xs: "none", md: "block" } }}>
       <Table aria-label="Citas">
@@ -44,8 +48,10 @@ export function AppointmentsTable({
             <TableCell>Fecha</TableCell>
             <TableCell>Hora</TableCell>
             <TableCell>Cliente</TableCell>
-            <TableCell>Servicio</TableCell>
-            <TableCell>Empleado</TableCell>
+            <TableCell>{labels.service.One}</TableCell>
+            <TableCell>{labels.employee.One}</TableCell>
+            {labels.isSpaceRental && <TableCell>Horas</TableCell>}
+            {labels.isSpaceRental && <TableCell align="right">Total</TableCell>}
             <TableCell>Estado</TableCell>
             <TableCell align="right">Acciones</TableCell>
           </TableRow>
@@ -63,6 +69,18 @@ export function AppointmentsTable({
                 <TableCell>{appointment.customerName}</TableCell>
                 <TableCell>{appointment.serviceName}</TableCell>
                 <TableCell>{appointment.employeeName}</TableCell>
+                {labels.isSpaceRental && (
+                  <TableCell>
+                    {formatRentalUnits(appointment.units ?? 1, appointment.serviceDurationMinutes)}
+                  </TableCell>
+                )}
+                {labels.isSpaceRental && (
+                  <TableCell align="right">
+                    {formatServicePrice(
+                      appointment.totalPrice ?? appointment.servicePrice * (appointment.units ?? 1),
+                    )}
+                  </TableCell>
+                )}
                 <TableCell>
                   <Chip
                     label={statusConfig.label}

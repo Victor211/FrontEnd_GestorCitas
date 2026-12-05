@@ -15,6 +15,7 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
+import { useBusinessLabels } from "../../business/useBusinessLabels";
 import type { Service } from "../types/service.types";
 import { formatServiceDuration, formatServicePrice } from "../utils/formatters";
 
@@ -27,16 +28,17 @@ interface ServicesTableProps {
 }
 
 export function ServicesTable({ services, onEdit, onDeactivate, onActivate, onPermanentDelete }: ServicesTableProps) {
+  const labels = useBusinessLabels();
   return (
     <TableContainer sx={{ display: { xs: "none", md: "block" } }}>
-      <Table aria-label="Servicios">
+      <Table aria-label={labels.service.Many}>
         <TableHead>
           <TableRow>
             <TableCell sx={{ width: 48 }}>Color</TableCell>
             <TableCell>Nombre</TableCell>
             <TableCell>Descripción</TableCell>
-            <TableCell>Duración</TableCell>
-            <TableCell>Precio</TableCell>
+            <TableCell>{labels.duration}</TableCell>
+            <TableCell>{labels.price}</TableCell>
             <TableCell>Estado</TableCell>
             <TableCell align="right">Acciones</TableCell>
           </TableRow>
@@ -81,7 +83,7 @@ export function ServicesTable({ services, onEdit, onDeactivate, onActivate, onPe
               <TableCell align="right">
                 {service.active ? (
                     <>
-                      <Tooltip title="Editar servicio">
+                      <Tooltip title={`Editar ${labels.service.one}`}>
                         <IconButton
                           aria-label={`Editar ${service.name}`}
                           onClick={() => onEdit(service)}
@@ -90,7 +92,7 @@ export function ServicesTable({ services, onEdit, onDeactivate, onActivate, onPe
                           <EditOutlinedIcon fontSize="small" />
                         </IconButton>
                       </Tooltip>
-                      <Tooltip title="Desactivar servicio">
+                      <Tooltip title={`Desactivar ${labels.service.one}`}>
                         <IconButton
                           aria-label={`Desactivar ${service.name}`}
                           onClick={() => onDeactivate(service)}
@@ -101,7 +103,7 @@ export function ServicesTable({ services, onEdit, onDeactivate, onActivate, onPe
                       </Tooltip>
                     </>
                   ) : (
-                    <Tooltip title="Activar servicio">
+                    <Tooltip title={`Activar ${labels.service.one}`}>
                       <IconButton
                         aria-label={`Activar ${service.name}`}
                         onClick={() => onActivate(service)}

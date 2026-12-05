@@ -14,6 +14,7 @@ import {
 import { FormErrorAlert } from "../../../components/feedback/FormErrorAlert";
 import { getApiErrorMessage } from "../../../utils/getApiErrorMessage";
 import { isConflictError } from "../../../utils/statusMutationError";
+import { useBusinessLabels } from "../../business/useBusinessLabels";
 import { useCreateEmployee } from "../hooks/useCreateEmployee";
 import { useUpdateEmployee } from "../hooks/useUpdateEmployee";
 import {
@@ -38,6 +39,7 @@ export function EmployeeDialog({ open, employee, onClose, onSuccess }: EmployeeD
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down("sm"));
   const isEditMode = employee !== null;
+  const labels = useBusinessLabels();
 
   const createMutation = useCreateEmployee();
   const updateMutation = useUpdateEmployee();
@@ -69,7 +71,7 @@ export function EmployeeDialog({ open, employee, onClose, onSuccess }: EmployeeD
         { id: employee.id, request },
         {
           onSuccess: () => {
-            onSuccess("Empleado actualizado correctamente.");
+            onSuccess(`${labels.employee.One} actualizado correctamente.`);
             onClose();
           },
         },
@@ -79,7 +81,7 @@ export function EmployeeDialog({ open, employee, onClose, onSuccess }: EmployeeD
 
     createMutation.mutate(request, {
       onSuccess: () => {
-        onSuccess("Empleado creado correctamente.");
+        onSuccess(`${labels.employee.One} creado correctamente.`);
         onClose();
       },
     });
@@ -98,7 +100,7 @@ export function EmployeeDialog({ open, employee, onClose, onSuccess }: EmployeeD
         id="employee-dialog-title"
         sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}
       >
-        {isEditMode ? "Editar empleado" : "Nuevo empleado"}
+        {isEditMode ? `Editar ${labels.employee.one}` : `Nuevo ${labels.employee.one}`}
         <IconButton
           aria-label="Cerrar"
           onClick={handleClose}

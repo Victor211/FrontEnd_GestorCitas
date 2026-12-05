@@ -13,6 +13,7 @@ import {
 } from "@mui/material";
 import { FormErrorAlert } from "../../../components/feedback/FormErrorAlert";
 import { getApiErrorMessage } from "../../../utils/getApiErrorMessage";
+import { useBusinessLabels } from "../../business/useBusinessLabels";
 import { useCreateAppointment } from "../hooks/useCreateAppointment";
 import {
   appointmentFormDefaultValues,
@@ -41,6 +42,7 @@ export function AppointmentDialog({
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down("sm"));
   const createMutation = useCreateAppointment();
+  const labels = useBusinessLabels();
   const defaultValues = initialStartAt
     ? { ...appointmentFormDefaultValues, startAt: initialStartAt }
     : appointmentFormDefaultValues;
@@ -54,7 +56,7 @@ export function AppointmentDialog({
   };
 
   const handleSubmit = (values: AppointmentFormValues) => {
-    const request = normalizeAppointmentPayload(values);
+    const request = normalizeAppointmentPayload(values, labels.isSpaceRental);
 
     createMutation.mutate(request, {
       onSuccess: () => {

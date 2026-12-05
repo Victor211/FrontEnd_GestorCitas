@@ -15,6 +15,7 @@ import { AuthLayout } from "../../../components/layout/AuthLayout";
 import { PasswordField } from "../../../components/forms/PasswordField";
 import { ROUTES } from "../../../routes/paths";
 import { getApiErrorMessage } from "../../../utils/getApiErrorMessage";
+import { BUSINESS_TYPE_OPTIONS } from "../../business/businessType";
 import { AuthCard } from "../components/AuthCard";
 import { useRegister } from "../hooks/useRegister";
 import {
@@ -126,6 +127,20 @@ export function RegisterPage() {
           <Typography variant="subtitle2" color="text.secondary" sx={{ pt: 1 }}>
             Datos del negocio
           </Typography>
+          <TextField
+            {...register("businessType")}
+            defaultValue={registerDefaultValues.businessType}
+            select
+            label="Tipo de negocio"
+            helperText="Turnos con profesionales o alquiler de canchas y salones."
+            fullWidth
+          >
+            {BUSINESS_TYPE_OPTIONS.map((option) => (
+              <MenuItem key={option.value} value={option.value}>
+                {option.label}
+              </MenuItem>
+            ))}
+          </TextField>
           <TextField
             {...register("businessName")}
             label="Nombre del negocio"

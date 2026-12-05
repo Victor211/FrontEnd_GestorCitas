@@ -8,6 +8,9 @@ import {
   formatAppointmentDate,
   formatAppointmentTimeRange,
 } from "../../dashboard/utils/formatDashboardDate";
+import { useBusinessLabels } from "../../business/useBusinessLabels";
+import { formatRentalUnits } from "../../business/rentalUnits";
+import { formatServicePrice } from "../../services/utils/formatters";
 import type { Appointment } from "../types/appointment.types";
 import { getAppointmentStatusRules } from "../utils/statusRules";
 
@@ -28,6 +31,7 @@ export function AppointmentCard({
 }: AppointmentCardProps) {
   const statusConfig = getAppointmentStatusConfig(appointment.status);
   const rules = getAppointmentStatusRules(appointment.status);
+  const labels = useBusinessLabels();
 
   return (
     <Card component="li" variant="outlined" sx={{ borderRadius: 2, listStyle: "none" }}>
@@ -50,6 +54,14 @@ export function AppointmentCard({
         <Typography variant="body2" color="text.secondary">
           {appointment.serviceName} · {appointment.employeeName}
         </Typography>
+        {labels.isSpaceRental && (
+          <Typography variant="body2" color="text.secondary">
+            {formatRentalUnits(appointment.units ?? 1, appointment.serviceDurationMinutes)} · Total{" "}
+            {formatServicePrice(
+              appointment.totalPrice ?? appointment.servicePrice * (appointment.units ?? 1),
+            )}
+          </Typography>
+        )}
         <Stack direction="row" spacing={0.5} sx={{ justifyContent: "flex-end", mt: 1.5 }}>
           <IconButton
             aria-label={`Ver detalle de la cita de ${appointment.customerName}`}

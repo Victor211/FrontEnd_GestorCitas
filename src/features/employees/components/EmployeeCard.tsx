@@ -3,6 +3,7 @@ import BlockOutlinedIcon from "@mui/icons-material/BlockOutlined";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutlined";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import { Avatar, Box, Button, Card, CardContent, Chip, IconButton, Stack, Typography } from "@mui/material";
+import { formatPersonName } from "../../business/formatPersonName";
 import { getInitials } from "../../../utils/getInitials";
 import type { Employee } from "../types/employee.types";
 import { EmployeeServicesChips } from "./EmployeeServicesChips";
@@ -16,7 +17,7 @@ interface EmployeeCardProps {
 }
 
 export function EmployeeCard({ employee, onEdit, onDeactivate, onActivate, onPermanentDelete }: EmployeeCardProps) {
-  const fullName = `${employee.firstName} ${employee.lastName}`;
+  const fullName = formatPersonName(employee.firstName, employee.lastName);
 
   return (
     <Card component="li" variant="outlined" sx={{ borderRadius: 2, listStyle: "none" }}>

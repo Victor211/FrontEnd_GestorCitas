@@ -5,11 +5,15 @@ import {
   Box,
   Button,
   CircularProgress,
+  MenuItem,
   Stack,
   TextField,
 } from "@mui/material";
 import { useForm } from "react-hook-form";
 import { FormErrorAlert } from "../../../components/feedback/FormErrorAlert";
+import { useAuth } from "../../auth/hooks/useAuth";
+import { BUSINESS_TYPE_OPTIONS } from "../../business/businessType";
+import { USER_MANAGEMENT_ROLE } from "../../../app/router/navigation";
 import { getApiErrorMessage } from "../../../utils/getApiErrorMessage";
 import { useUpdateBusinessSettings } from "../hooks/useUpdateBusinessSettings";
 import {
@@ -39,6 +43,9 @@ interface BusinessSettingsFormProps {
 
 export function BusinessSettingsForm({ settings, onSuccess }: BusinessSettingsFormProps) {
   const updateMutation = useUpdateBusinessSettings();
+  const { user } = useAuth();
+  // Igual que la gestión de usuarios: solo el OWNER cambia el tipo de negocio.
+  const canEditBusinessType = user?.role === USER_MANAGEMENT_ROLE;
 
   const {
     register,
@@ -57,7 +64,7 @@ export function BusinessSettingsForm({ settings, onSuccess }: BusinessSettingsFo
   const disabled = updateMutation.isPending;
 
   const onSubmit = (values: SettingsFormValues) => {
-    const payload = normalizeBusinessSettingsPayload(values);
+    const payload = normalizeBusinessSettingsPayload(values, canEditBusinessType);
 
     updateMutation.mutate(payload, {
       onSuccess: (data) => {
@@ -134,6 +141,29 @@ export function BusinessSettingsForm({ settings, onSuccess }: BusinessSettingsFo
           />
         )}
       />
+
+      <TextField
+        {...register("businessType")}
+        value={watch("businessType")}
+        select
+        label="Tipo de negocio"
+        helperText={
+          canEditBusinessType ? undefined : "Solo el dueño del negocio puede cambiar el tipo de negocio."
+        }
+        disabled={disabled || !canEditBusinessType}
+        fullWidth
+      >
+        {BUSINESS_TYPE_OPTIONS.map((option) => (
+          <MenuItem key={option.value} value={option.value}>
+            {option.label}
+          </MenuItem>
+        ))}
+      </TextField>
+
+      <Alert severity="warning" sx={{ borderRadius: 2 }}>
+        El tipo de negocio cambia los textos del sistema (por ejemplo, Empleados pasa a Espacios) y
+        el comportamiento del bot de WhatsApp al tomar reservas.
+      </Alert>
 
       <Alert severity="info" sx={{ borderRadius: 2 }}>
         Cambiar la zona horaria afecta cómo el sistema interpreta fechas y horas futuras. Las

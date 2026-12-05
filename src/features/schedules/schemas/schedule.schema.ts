@@ -20,7 +20,7 @@ const TIME_REGEX = /^([01]\d|2[0-3]):[0-5]\d$/;
 
 export const scheduleSchema = z
   .object({
-    employeeId: z.number().int().positive("Seleccioná un empleado válido."),
+    employeeId: z.number().int().positive("Seleccioná una opción válida."),
     dayOfWeek: z.enum(DAY_OF_WEEK_VALUES, "Seleccioná un día válido."),
     startTime: z.string().regex(TIME_REGEX, "La hora de inicio es obligatoria."),
     endTime: z.string().regex(TIME_REGEX, "La hora de fin es obligatoria."),

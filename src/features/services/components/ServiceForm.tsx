@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Box, Stack, TextField } from "@mui/material";
 import { Controller, useForm } from "react-hook-form";
+import { useBusinessLabels } from "../../business/useBusinessLabels";
 import { MoneyField } from "../../../components/forms/MoneyField";
 import {
   HEX_COLOR_REGEX,
@@ -21,6 +22,7 @@ export function ServiceForm({
   onSubmit,
   disabled = false,
 }: ServiceFormProps) {
+  const labels = useBusinessLabels();
   const {
     control,
     register,
@@ -74,7 +76,7 @@ export function ServiceForm({
       >
         <TextField
           {...register("durationMinutes", { valueAsNumber: true })}
-          label="Duración (minutos)"
+          label={labels.durationField}
           type="number"
           slotProps={{ htmlInput: { min: 1, max: 480, step: 5 } }}
           error={!!errors.durationMinutes}
@@ -93,7 +95,7 @@ export function ServiceForm({
               onChange={field.onChange}
               onBlur={field.onBlur}
               inputRef={field.ref}
-              label="Precio (₲)"
+              label={labels.priceField}
               error={!!errors.price}
               helperText={errors.price?.message}
               disabled={disabled}
@@ -117,7 +119,7 @@ export function ServiceForm({
         <Box
           component="input"
           type="color"
-          aria-label="Elegir color del servicio"
+          aria-label={`Elegir color del ${labels.service.one}`}
           value={previewColor}
           disabled={disabled}
           onChange={(event) =>

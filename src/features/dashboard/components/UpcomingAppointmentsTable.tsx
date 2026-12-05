@@ -7,6 +7,7 @@ import {
   TableHead,
   TableRow,
 } from "@mui/material";
+import { useBusinessLabels } from "../../business/useBusinessLabels";
 import type { UpcomingAppointment } from "../types/dashboard.types";
 import { getAppointmentStatusConfig } from "../utils/appointmentStatus";
 import {
@@ -21,6 +22,7 @@ interface UpcomingAppointmentsTableProps {
 export function UpcomingAppointmentsTable({
   appointments,
 }: UpcomingAppointmentsTableProps) {
+  const labels = useBusinessLabels();
   return (
     <TableContainer sx={{ display: { xs: "none", md: "block" } }}>
       <Table size="small" aria-label="Próximas citas">
@@ -29,8 +31,8 @@ export function UpcomingAppointmentsTable({
             <TableCell>Fecha</TableCell>
             <TableCell>Hora</TableCell>
             <TableCell>Cliente</TableCell>
-            <TableCell>Servicio</TableCell>
-            <TableCell>Empleado</TableCell>
+            <TableCell>{labels.service.One}</TableCell>
+            <TableCell>{labels.employee.One}</TableCell>
             <TableCell>Estado</TableCell>
           </TableRow>
         </TableHead>

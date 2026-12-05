@@ -1,6 +1,5 @@
 import { List } from "@mui/material";
-import { canAccessNavigationItem, navigationItems } from "../../app/router/navigation";
-import { useAuth } from "../../features/auth/hooks/useAuth";
+import { useNavigationItems } from "../../app/router/navigation";
 import { NavigationItem } from "./NavigationItem";
 
 interface NavigationListProps {
@@ -9,10 +8,7 @@ interface NavigationListProps {
 }
 
 export function NavigationList({ collapsed, onNavigate }: NavigationListProps) {
-  const { user } = useAuth();
-  const visibleItems = navigationItems.filter((item) =>
-    canAccessNavigationItem(item, user?.role),
-  );
+  const visibleItems = useNavigationItems();
 
   return (
     <List component="nav" sx={{ px: 1 }}>

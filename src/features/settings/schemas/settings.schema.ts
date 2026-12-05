@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DEFAULT_BUSINESS_TYPE } from "../../business/businessType";
 import type {
   BusinessSettings,
   SettingsFormValues,
@@ -23,6 +24,7 @@ export const settingsSchema = z.object({
     .refine((value) => value === "" || isValidEmailFormat(value), "Ingresá un email válido."),
   address: z.string().trim().max(255, "La dirección no puede superar los 255 caracteres."),
   timezone: z.string().trim().min(1, "La zona horaria es obligatoria."),
+  businessType: z.enum(["APPOINTMENTS", "SPACE_RENTAL"]),
 });
 
 export function toSettingsFormValues(settings: BusinessSettings): SettingsFormValues {
@@ -32,11 +34,13 @@ export function toSettingsFormValues(settings: BusinessSettings): SettingsFormVa
     email: settings.email ?? "",
     address: settings.address ?? "",
     timezone: settings.timezone,
+    businessType: settings.businessType ?? DEFAULT_BUSINESS_TYPE,
   };
 }
 
 export function normalizeBusinessSettingsPayload(
   values: SettingsFormValues,
+  canEditBusinessType: boolean,
 ): UpdateBusinessSettingsRequest {
   return {
     name: values.name.trim(),
@@ -44,5 +48,6 @@ export function normalizeBusinessSettingsPayload(
     email: values.email.trim() || null,
     address: values.address.trim() || null,
     timezone: values.timezone.trim(),
+    ...(canEditBusinessType ? { businessType: values.businessType } : {}),
   };
 }

@@ -1,11 +1,12 @@
 import HomeOutlinedIcon from "@mui/icons-material/HomeOutlined";
 import { Breadcrumbs as MuiBreadcrumbs, Link as MuiLink, Typography } from "@mui/material";
 import { Link as RouterLink, useLocation } from "react-router-dom";
-import { navigationItems } from "../../app/router/navigation";
+import { useNavigationItems } from "../../app/router/navigation";
 import { ROUTES } from "../../routes/paths";
 
 export function Breadcrumbs() {
   const location = useLocation();
+  const navigationItems = useNavigationItems();
   const currentPage = navigationItems.find(
     (item) => item.path === location.pathname,
   );

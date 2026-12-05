@@ -20,6 +20,7 @@ import { ServicesSkeleton } from "../components/ServicesSkeleton";
 import { ServicesTable } from "../components/ServicesTable";
 import { ServicesToolbar } from "../components/ServicesToolbar";
 import { useServices } from "../hooks/useServices";
+import { useBusinessLabels } from "../../business/useBusinessLabels";
 import type { Service, ServicesListParams } from "../types/service.types";
 
 const SEARCH_DEBOUNCE_MS = 400;
@@ -31,6 +32,7 @@ interface ServiceDialogState {
 }
 
 export function ServicesPage() {
+  const labels = useBusinessLabels();
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(0);
@@ -117,8 +119,8 @@ export function ServicesPage() {
   return (
     <>
       <PageHeader
-        title="Servicios"
-        description="Administrá los servicios que ofrece tu negocio."
+        title={labels.service.Many}
+        description={labels.servicesPageDescription}
       />
       <ServicesToolbar
         value={searchInput}
@@ -133,7 +135,7 @@ export function ServicesPage() {
 
       {servicesQuery.isError && (
         <ErrorAlert
-          title="No se pudieron cargar los servicios"
+          title={`No se pudieron cargar los ${labels.service.many}`}
           error={servicesQuery.error}
           onRetry={() => void servicesQuery.refetch()}
           isRetrying={servicesQuery.isFetching}
@@ -150,13 +152,13 @@ export function ServicesPage() {
                 <DesignServicesOutlinedIcon sx={{ fontSize: 36 }} color="disabled" />
               )
             }
-            title={hasActiveFilters ? "No se encontraron servicios" : "No hay servicios registrados"}
+            title={hasActiveFilters ? `No se encontraron ${labels.service.many}` : `No hay ${labels.service.many} registrados`}
             description={
               hasActiveFilters
                 ? "Probá con otro nombre de búsqueda o cambiá el filtro de estado."
-                : "Todavía no cargaste servicios para tu negocio."
+                : `Todavía no cargaste ${labels.service.many} para tu negocio.`
             }
-            actionLabel={hasActiveFilters ? "Limpiar filtros" : "Crear primer servicio"}
+            actionLabel={hasActiveFilters ? "Limpiar filtros" : `Crear primer ${labels.service.one}`}
             onAction={hasActiveFilters ? handleClearFilters : handleCreateClick}
           />
         ) : (
@@ -222,7 +224,7 @@ export function ServicesPage() {
       <ServiceStatusDialog target={statusTarget} onClose={handleStatusClose} onNotify={notify} />
       <PermanentDeleteDialog
         target={permanentTarget}
-        successMessage="Servicio eliminado definitivamente."
+        successMessage={`${labels.service.One} eliminado definitivamente.`}
         mutation={permanentDeleteMutation}
         onClose={() => setPermanentTarget(null)}
         onNotify={notify}

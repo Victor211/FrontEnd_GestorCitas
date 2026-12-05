@@ -11,7 +11,7 @@ export interface EmployeeServiceSummary {
 export interface Employee {
   id: number;
   firstName: string;
-  lastName: string;
+  lastName: string | null;
   phone: string | null;
   email: string | null;
   color: string;
@@ -24,7 +24,7 @@ export interface Employee {
 
 export interface CreateEmployeeRequest {
   firstName: string;
-  lastName: string;
+  lastName: string | null;
   phone: string | null;
   email: string | null;
   color: string;

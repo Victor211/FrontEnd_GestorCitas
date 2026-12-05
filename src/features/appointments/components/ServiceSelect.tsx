@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { EmptyState } from "../../../components/common/EmptyState";
 import { ErrorAlert } from "../../../components/feedback/ErrorAlert";
 import { ROUTES } from "../../../routes/paths";
+import { useBusinessLabels } from "../../business/useBusinessLabels";
 import { useServices } from "../../services/hooks/useServices";
 import { formatServiceDuration, formatServicePrice } from "../../services/utils/formatters";
 
@@ -25,11 +26,12 @@ export function ServiceSelect({
 }: ServiceSelectProps) {
   const navigate = useNavigate();
   const servicesQuery = useServices(SERVICES_SELECTOR_PARAMS);
+  const labels = useBusinessLabels();
 
   if (servicesQuery.isError) {
     return (
       <ErrorAlert
-        title="No se pudieron cargar los servicios"
+        title={`No se pudieron cargar los ${labels.service.many}`}
         error={servicesQuery.error}
         onRetry={() => void servicesQuery.refetch()}
         isRetrying={servicesQuery.isFetching}
@@ -43,8 +45,8 @@ export function ServiceSelect({
   if (servicesQuery.isSuccess && activeServices.length === 0) {
     return (
       <EmptyState
-        title="No hay servicios activos"
-        actionLabel="Ir a servicios"
+        title={`No hay ${labels.service.many} activos`}
+        actionLabel={`Ir a ${labels.service.many}`}
         onAction={() => navigate(ROUTES.SERVICES)}
       />
     );
@@ -93,8 +95,8 @@ export function ServiceSelect({
       renderInput={(params) => (
         <TextField
           {...params}
-          label="Servicio"
-          placeholder="Seleccioná un servicio"
+          label={labels.service.One}
+          placeholder={`Seleccioná un ${labels.service.one}`}
           error={!!error}
           helperText={error}
           required={required}

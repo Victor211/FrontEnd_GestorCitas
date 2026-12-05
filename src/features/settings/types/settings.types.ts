@@ -1,3 +1,5 @@
+import type { BusinessType } from "../../auth/types/auth.types";
+
 export interface BusinessSettings {
   id: number;
   name: string;
@@ -5,6 +7,7 @@ export interface BusinessSettings {
   email: string | null;
   address: string | null;
   timezone: string;
+  businessType?: BusinessType;
   whatsappConfigured: boolean;
 }
 
@@ -14,6 +17,8 @@ export interface UpdateBusinessSettingsRequest {
   email: string | null;
   address: string | null;
   timezone: string;
+  /** Solo OWNER; si se omite, el backend conserva el tipo actual. */
+  businessType?: BusinessType;
 }
 
 export interface SettingsFormValues {
@@ -22,4 +27,5 @@ export interface SettingsFormValues {
   email: string;
   address: string;
   timezone: string;
+  businessType: BusinessType;
 }

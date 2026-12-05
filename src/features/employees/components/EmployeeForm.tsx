@@ -1,9 +1,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Box, Stack, TextField } from "@mui/material";
+import { useMemo } from "react";
 import { useForm } from "react-hook-form";
+import { useBusinessLabels } from "../../business/useBusinessLabels";
 import { HEX_COLOR_REGEX } from "../../services/schemas/service.schema";
 import {
-  employeeSchema,
+  createEmployeeSchema,
   type EmployeeFormValues,
 } from "../schemas/employee.schema";
 import { EmployeeServicesSelect } from "./EmployeeServicesSelect";
@@ -21,6 +23,8 @@ export function EmployeeForm({
   onSubmit,
   disabled = false,
 }: EmployeeFormProps) {
+  const labels = useBusinessLabels();
+  const schema = useMemo(() => createEmployeeSchema(labels), [labels]);
   const {
     register,
     handleSubmit,
@@ -28,7 +32,7 @@ export function EmployeeForm({
     setValue,
     formState: { errors },
   } = useForm<EmployeeFormValues>({
-    resolver: zodResolver(employeeSchema),
+    resolver: zodResolver(schema),
     defaultValues,
   });
 
@@ -48,12 +52,12 @@ export function EmployeeForm({
         sx={{
           display: "grid",
           gap: 2,
-          gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
+          gridTemplateColumns: { xs: "1fr", sm: labels.isSpaceRental ? "1fr" : "1fr 1fr" },
         }}
       >
         <TextField
           {...register("firstName")}
-          label="Nombre"
+          label={labels.employeeNameField}
           error={!!errors.firstName}
           helperText={errors.firstName?.message}
           disabled={disabled}
@@ -61,15 +65,16 @@ export function EmployeeForm({
           required
           autoFocus
         />
-        <TextField
-          {...register("lastName")}
-          label="Apellido"
-          error={!!errors.lastName}
-          helperText={errors.lastName?.message}
-          disabled={disabled}
-          fullWidth
-          required
-        />
+        {!labels.isSpaceRental && (
+          <TextField
+            {...register("lastName")}
+            label="Apellido"
+            error={!!errors.lastName}
+            helperText={errors.lastName?.message ?? "Opcional"}
+            disabled={disabled}
+            fullWidth
+          />
+        )}
       </Box>
       <Box
         sx={{
@@ -111,7 +116,7 @@ export function EmployeeForm({
         <Box
           component="input"
           type="color"
-          aria-label="Elegir color del empleado"
+          aria-label={`Elegir color del ${labels.employee.one}`}
           value={previewColor}
           disabled={disabled}
           onChange={(event) =>

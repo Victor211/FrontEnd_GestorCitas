@@ -31,6 +31,7 @@ export const registerSchema = z
       .optional(),
     businessAddress: z.string().optional(),
     businessTimezone: z.string().min(1, "La zona horaria es obligatoria"),
+    businessType: z.enum(["APPOINTMENTS", "SPACE_RENTAL"]),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Las contraseñas no coinciden",
@@ -50,6 +51,7 @@ export const registerDefaultValues: RegisterFormValues = {
   businessEmail: "",
   businessAddress: "",
   businessTimezone: DEFAULT_TIMEZONE,
+  businessType: "APPOINTMENTS",
 };
 
 export function toRegisterRequest(
@@ -65,5 +67,6 @@ export function toRegisterRequest(
     businessEmail: values.businessEmail ? values.businessEmail : undefined,
     businessAddress: values.businessAddress,
     businessTimezone: values.businessTimezone,
+    businessType: values.businessType,
   };
 }

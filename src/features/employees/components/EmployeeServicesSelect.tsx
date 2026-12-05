@@ -1,5 +1,6 @@
 import { Autocomplete, Box, CircularProgress, TextField, Typography } from "@mui/material";
 import { ErrorAlert } from "../../../components/feedback/ErrorAlert";
+import { useBusinessLabels } from "../../business/useBusinessLabels";
 import { useServices } from "../../services/hooks/useServices";
 import type { Service } from "../../services/types/service.types";
 import { formatServiceDuration, formatServicePrice } from "../../services/utils/formatters";
@@ -20,11 +21,12 @@ export function EmployeeServicesSelect({
   disabled = false,
 }: EmployeeServicesSelectProps) {
   const servicesQuery = useServices(SERVICES_SELECTOR_PARAMS);
+  const labels = useBusinessLabels();
 
   if (servicesQuery.isError) {
     return (
       <ErrorAlert
-        title="No se pudieron cargar los servicios"
+        title={`No se pudieron cargar los ${labels.service.many}`}
         error={servicesQuery.error}
         onRetry={() => void servicesQuery.refetch()}
         isRetrying={servicesQuery.isFetching}
@@ -50,7 +52,7 @@ export function EmployeeServicesSelect({
       isOptionEqualToValue={(option, selected) => option.id === selected.id}
       loading={isLoading}
       disabled={disabled || isLoading}
-      noOptionsText="No hay servicios activos disponibles."
+      noOptionsText={`No hay ${labels.service.many} activos disponibles.`}
       slotProps={{ chip: { size: "small" } }}
       renderOption={(props, service) => {
         const { key, ...optionProps } = props;
@@ -79,10 +81,10 @@ export function EmployeeServicesSelect({
       renderInput={(params) => (
         <TextField
           {...params}
-          label="Servicios"
-          placeholder={selectedServices.length ? undefined : "Seleccioná uno o más servicios"}
+          label={labels.service.Many}
+          placeholder={selectedServices.length ? undefined : `Seleccioná uno o más ${labels.service.many}`}
           error={!!error}
-          helperText={error ?? "Servicios que puede realizar este empleado."}
+          helperText={error ?? labels.employeeServicesHelper}
           required
           slotProps={{
             ...params.slotProps,

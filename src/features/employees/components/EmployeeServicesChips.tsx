@@ -1,4 +1,5 @@
 import { Chip, Stack, Tooltip, Typography } from "@mui/material";
+import { useBusinessLabels } from "../../business/useBusinessLabels";
 import type { EmployeeServiceSummary } from "../types/employee.types";
 
 interface EmployeeServicesChipsProps {
@@ -7,10 +8,11 @@ interface EmployeeServicesChipsProps {
 }
 
 export function EmployeeServicesChips({ services, max = 2 }: EmployeeServicesChipsProps) {
+  const labels = useBusinessLabels();
   if (services.length === 0) {
     return (
       <Typography variant="body2" color="text.secondary">
-        Sin servicios asignados
+        Sin {labels.service.many} asignados
       </Typography>
     );
   }

@@ -5,7 +5,8 @@ const DEFAULT_MESSAGE = "No se pudo completar la operación.";
 const STATUS_FALLBACK_MESSAGES: Record<number, string> = {
   400: "Datos inválidos.",
   401: "Credenciales inválidas.",
-  409: "El email ya está registrado.",
+  // El backend envía el motivo en "message"; esto es solo el respaldo.
+  409: "La operación entra en conflicto con los datos actuales.",
   500: DEFAULT_MESSAGE,
 };
 

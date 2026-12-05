@@ -1,5 +1,7 @@
 import { Autocomplete, Avatar, Box, TextField, Typography } from "@mui/material";
 import type { Employee } from "../../employees/types/employee.types";
+import { useBusinessLabels } from "../../business/useBusinessLabels";
+import { formatPersonName } from "../../business/formatPersonName";
 import { getInitials } from "../../../utils/getInitials";
 
 interface EmployeeScheduleSelectorProps {
@@ -13,14 +15,15 @@ export function EmployeeScheduleSelector({
   value,
   onChange,
 }: EmployeeScheduleSelectorProps) {
+  const labels = useBusinessLabels();
   return (
     <Autocomplete
       options={employees}
       value={value}
       onChange={(_event, newValue) => onChange(newValue)}
-      getOptionLabel={(employee) => `${employee.firstName} ${employee.lastName}`}
+      getOptionLabel={(employee) => formatPersonName(employee.firstName, employee.lastName)}
       isOptionEqualToValue={(option, selected) => option.id === selected.id}
-      noOptionsText="No hay empleados activos disponibles."
+      noOptionsText={`No hay ${labels.employee.many} activos disponibles.`}
       renderOption={(props, employee) => {
         const { key, ...optionProps } = props;
         return (
@@ -34,7 +37,7 @@ export function EmployeeScheduleSelector({
               {getInitials(employee.firstName, employee.lastName)}
             </Avatar>
             <Box sx={{ minWidth: 0 }}>
-              <Typography variant="body2">{`${employee.firstName} ${employee.lastName}`}</Typography>
+              <Typography variant="body2">{formatPersonName(employee.firstName, employee.lastName)}</Typography>
               {employee.services.length > 0 && (
                 <Typography
                   variant="caption"
@@ -50,7 +53,7 @@ export function EmployeeScheduleSelector({
         );
       }}
       renderInput={(params) => (
-        <TextField {...params} label="Empleado" placeholder="Seleccioná un empleado" />
+        <TextField {...params} label={labels.employee.One} placeholder={`Seleccioná un ${labels.employee.one}`} />
       )}
       sx={{ maxWidth: { sm: 420 } }}
     />

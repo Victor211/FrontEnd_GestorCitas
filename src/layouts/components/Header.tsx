@@ -1,7 +1,7 @@
 import MenuIcon from "@mui/icons-material/Menu";
 import { alpha, AppBar, Box, IconButton, Toolbar, Typography } from "@mui/material";
 import { useLocation } from "react-router-dom";
-import { navigationItems } from "../../app/router/navigation";
+import { useNavigationItems } from "../../app/router/navigation";
 import { useAuth } from "../../features/auth/hooks/useAuth";
 import { DRAWER_WIDTH_COLLAPSED, DRAWER_WIDTH_EXPANDED, HEADER_HEIGHT } from "../constants";
 import { UserMenu } from "./UserMenu";
@@ -14,6 +14,7 @@ interface HeaderProps {
 export function Header({ collapsed, onMenuClick }: HeaderProps) {
   const { user } = useAuth();
   const location = useLocation();
+  const navigationItems = useNavigationItems();
   const currentPage = navigationItems.find(
     (item) => item.path === location.pathname,
   );

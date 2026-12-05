@@ -22,6 +22,8 @@ import {
   formatAppointmentTimeRange,
 } from "../../dashboard/utils/formatDashboardDate";
 import { formatServiceDuration, formatServicePrice } from "../../services/utils/formatters";
+import { useBusinessLabels } from "../../business/useBusinessLabels";
+import { formatRentalUnits } from "../../business/rentalUnits";
 import type { Appointment } from "../types/appointment.types";
 import { getAppointmentStatusRules } from "../utils/statusRules";
 
@@ -40,6 +42,7 @@ export function AppointmentDetailDialog({
   onChangeStatus,
   onCancel,
 }: AppointmentDetailDialogProps) {
+  const labels = useBusinessLabels();
   const customerQuery = useCustomer(appointment?.customerId ?? 0, {
     enabled: appointment !== null,
   });
@@ -89,17 +92,31 @@ export function AppointmentDetailDialog({
             <Divider />
             <Stack spacing={0.5}>
               <Typography variant="body2">
-                <strong>Servicio:</strong> {appointment.serviceName}
+                <strong>{labels.service.One}:</strong> {appointment.serviceName}
               </Typography>
               <Typography variant="body2">
-                <strong>Empleado:</strong> {appointment.employeeName}
+                <strong>{labels.employee.One}:</strong> {appointment.employeeName}
               </Typography>
               <Typography variant="body2">
-                <strong>Duración:</strong> {formatServiceDuration(appointment.serviceDurationMinutes)}
+                <strong>{labels.duration}:</strong> {formatServiceDuration(appointment.serviceDurationMinutes)}
               </Typography>
               <Typography variant="body2">
-                <strong>Precio:</strong> {formatServicePrice(appointment.servicePrice)}
+                <strong>{labels.price}:</strong> {formatServicePrice(appointment.servicePrice)}
               </Typography>
+              {labels.isSpaceRental && (
+                <>
+                  <Typography variant="body2">
+                    <strong>Reservado:</strong>{" "}
+                    {formatRentalUnits(appointment.units ?? 1, appointment.serviceDurationMinutes)}
+                  </Typography>
+                  <Typography variant="body2">
+                    <strong>Total:</strong>{" "}
+                    {formatServicePrice(
+                      appointment.totalPrice ?? appointment.servicePrice * (appointment.units ?? 1),
+                    )}
+                  </Typography>
+                </>
+              )}
               <Typography variant="body2">
                 <strong>Fecha:</strong> {formatAppointmentDate(appointment.startAt)}
               </Typography>

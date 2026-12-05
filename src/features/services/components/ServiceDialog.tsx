@@ -14,6 +14,7 @@ import {
 import { FormErrorAlert } from "../../../components/feedback/FormErrorAlert";
 import { getApiErrorMessage } from "../../../utils/getApiErrorMessage";
 import { isConflictError } from "../../../utils/statusMutationError";
+import { useBusinessLabels } from "../../business/useBusinessLabels";
 import { useCreateService } from "../hooks/useCreateService";
 import { useUpdateService } from "../hooks/useUpdateService";
 import {
@@ -38,6 +39,7 @@ export function ServiceDialog({ open, service, onClose, onSuccess }: ServiceDial
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down("sm"));
   const isEditMode = service !== null;
+  const labels = useBusinessLabels();
 
   const createMutation = useCreateService();
   const updateMutation = useUpdateService();
@@ -69,7 +71,7 @@ export function ServiceDialog({ open, service, onClose, onSuccess }: ServiceDial
         { id: service.id, request },
         {
           onSuccess: () => {
-            onSuccess("Servicio actualizado correctamente.");
+            onSuccess(`${labels.service.One} actualizado correctamente.`);
             onClose();
           },
         },
@@ -79,7 +81,7 @@ export function ServiceDialog({ open, service, onClose, onSuccess }: ServiceDial
 
     createMutation.mutate(request, {
       onSuccess: () => {
-        onSuccess("Servicio creado correctamente.");
+        onSuccess(`${labels.service.One} creado correctamente.`);
         onClose();
       },
     });
@@ -98,7 +100,7 @@ export function ServiceDialog({ open, service, onClose, onSuccess }: ServiceDial
         id="service-dialog-title"
         sx={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}
       >
-        {isEditMode ? "Editar servicio" : "Nuevo servicio"}
+        {isEditMode ? `Editar ${labels.service.one}` : `Nuevo ${labels.service.one}`}
         <IconButton
           aria-label="Cerrar"
           onClick={handleClose}

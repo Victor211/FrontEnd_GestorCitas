@@ -5,6 +5,7 @@ import PeopleAltOutlinedIcon from "@mui/icons-material/PeopleAltOutlined";
 import { Button, Card, CardContent, Stack, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { ROUTES } from "../../../routes/paths";
+import { useBusinessLabels } from "../../business/useBusinessLabels";
 
 const QUICK_ACTIONS = [
   {
@@ -35,6 +36,12 @@ const QUICK_ACTIONS = [
 
 export function QuickActions() {
   const navigate = useNavigate();
+  const labels = useBusinessLabels();
+  const getLabel = (action: (typeof QUICK_ACTIONS)[number]) => {
+    if (action.id === "service") return `Nuevo ${labels.service.one}`;
+    if (action.id === "employee") return `Nuevo ${labels.employee.one}`;
+    return action.label;
+  };
 
   return (
     <Card component="section" variant="outlined" aria-label="Acciones rápidas" sx={{ borderRadius: 3 }}>
@@ -55,7 +62,7 @@ export function QuickActions() {
               onClick={() => navigate(action.to)}
               sx={{ justifyContent: "flex-start" }}
             >
-              {action.label}
+              {getLabel(action)}
             </Button>
           ))}
         </Stack>

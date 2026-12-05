@@ -20,6 +20,8 @@ import { EmployeesSkeleton } from "../components/EmployeesSkeleton";
 import { EmployeesTable } from "../components/EmployeesTable";
 import { EmployeesToolbar } from "../components/EmployeesToolbar";
 import { useEmployees } from "../hooks/useEmployees";
+import { formatPersonName } from "../../business/formatPersonName";
+import { useBusinessLabels } from "../../business/useBusinessLabels";
 import type { Employee, EmployeeFilters } from "../types/employee.types";
 
 const SEARCH_DEBOUNCE_MS = 400;
@@ -31,6 +33,7 @@ interface EmployeeDialogState {
 }
 
 export function EmployeesPage() {
+  const labels = useBusinessLabels();
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(0);
@@ -112,13 +115,13 @@ export function EmployeesPage() {
   const handleStatusClose = () => setStatusTarget(null);
 
   const handlePermanentDeleteClick = (employee: Employee) =>
-    setPermanentTarget({ id: employee.id, name: `${employee.firstName ?? ""} ${employee.lastName ?? ""}`.trim() });
+    setPermanentTarget({ id: employee.id, name: formatPersonName(employee.firstName, employee.lastName) });
 
   return (
     <>
       <PageHeader
-        title="Empleados"
-        description="Gestioná el equipo que trabaja en tu negocio."
+        title={labels.employee.Many}
+        description={labels.employeesPageDescription}
       />
       <EmployeesToolbar
         value={searchInput}
@@ -133,7 +136,7 @@ export function EmployeesPage() {
 
       {employeesQuery.isError && (
         <ErrorAlert
-          title="No se pudieron cargar los empleados"
+          title={`No se pudieron cargar los ${labels.employee.many}`}
           error={employeesQuery.error}
           onRetry={() => void employeesQuery.refetch()}
           isRetrying={employeesQuery.isFetching}
@@ -150,13 +153,13 @@ export function EmployeesPage() {
                 <BadgeOutlinedIcon sx={{ fontSize: 36 }} color="disabled" />
               )
             }
-            title={hasActiveFilters ? "No se encontraron empleados" : "No hay empleados registrados"}
+            title={hasActiveFilters ? `No se encontraron ${labels.employee.many}` : `No hay ${labels.employee.many} registrados`}
             description={
               hasActiveFilters
                 ? "Probá con otro nombre de búsqueda o cambiá el filtro de estado."
-                : "Todavía no cargaste empleados para tu negocio."
+                : `Todavía no cargaste ${labels.employee.many} para tu negocio.`
             }
-            actionLabel={hasActiveFilters ? "Limpiar filtros" : "Crear primer empleado"}
+            actionLabel={hasActiveFilters ? "Limpiar filtros" : `Crear primer ${labels.employee.one}`}
             onAction={hasActiveFilters ? handleClearFilters : handleCreateClick}
           />
         ) : (
@@ -222,7 +225,7 @@ export function EmployeesPage() {
       <EmployeeStatusDialog target={statusTarget} onClose={handleStatusClose} onNotify={notify} />
       <PermanentDeleteDialog
         target={permanentTarget}
-        successMessage="Empleado eliminado definitivamente."
+        successMessage={`${labels.employee.One} eliminado definitivamente.`}
         mutation={permanentDeleteMutation}
         onClose={() => setPermanentTarget(null)}
         onNotify={notify}

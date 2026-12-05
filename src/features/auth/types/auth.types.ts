@@ -5,6 +5,8 @@ export interface LoginRequest {
   password: string;
 }
 
+export type BusinessType = "APPOINTMENTS" | "SPACE_RENTAL";
+
 export interface RegisterRequest {
   ownerFirstName: string;
   ownerLastName: string;
@@ -15,6 +17,7 @@ export interface RegisterRequest {
   businessEmail?: string;
   businessAddress?: string;
   businessTimezone: string;
+  businessType?: BusinessType;
 }
 
 export interface CurrentUser {
@@ -25,6 +28,7 @@ export interface CurrentUser {
   role: string;
   businessId: number;
   businessName: string;
+  businessType?: BusinessType;
 }
 
 export interface AuthResponse {

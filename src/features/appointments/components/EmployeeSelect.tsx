@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { EmptyState } from "../../../components/common/EmptyState";
 import { ErrorAlert } from "../../../components/feedback/ErrorAlert";
 import { ROUTES } from "../../../routes/paths";
+import { useBusinessLabels } from "../../business/useBusinessLabels";
+import { formatPersonName } from "../../business/formatPersonName";
 import { getInitials } from "../../../utils/getInitials";
 import { useEmployees } from "../../employees/hooks/useEmployees";
 
@@ -27,11 +29,12 @@ export function EmployeeSelect({
 }: EmployeeSelectProps) {
   const navigate = useNavigate();
   const employeesQuery = useEmployees(EMPLOYEES_SELECTOR_PARAMS);
+  const labels = useBusinessLabels();
 
   if (employeesQuery.isError) {
     return (
       <ErrorAlert
-        title="No se pudieron cargar los empleados"
+        title={`No se pudieron cargar los ${labels.employee.many}`}
         error={employeesQuery.error}
         onRetry={() => void employeesQuery.refetch()}
         isRetrying={employeesQuery.isFetching}
@@ -46,8 +49,8 @@ export function EmployeeSelect({
   if (employeesQuery.isSuccess && activeEmployees.length === 0) {
     return (
       <EmptyState
-        title="No hay empleados disponibles"
-        actionLabel="Ir a empleados"
+        title={`No hay ${labels.employee.many} disponibles`}
+        actionLabel={`Ir a ${labels.employee.many}`}
         onAction={() => navigate(ROUTES.EMPLOYEES)}
       />
     );
@@ -64,8 +67,8 @@ export function EmployeeSelect({
   if (serviceId && employeesQuery.isSuccess && compatibleEmployees.length === 0) {
     return (
       <EmptyState
-        title="No hay empleados habilitados para este servicio"
-        description="Asigná el servicio a un empleado desde el módulo de Empleados."
+        title={`No hay ${labels.employee.many} habilitados para este ${labels.service.one}`}
+        description={`Asigná el ${labels.service.one} a un ${labels.employee.one} desde el módulo de ${labels.employee.Many}.`}
       />
     );
   }
@@ -77,7 +80,7 @@ export function EmployeeSelect({
       options={compatibleEmployees}
       value={selected}
       onChange={(_event, newValue) => onChange(newValue?.id ?? 0)}
-      getOptionLabel={(employee) => `${employee.firstName} ${employee.lastName}`}
+      getOptionLabel={(employee) => formatPersonName(employee.firstName, employee.lastName)}
       isOptionEqualToValue={(option, selectedOpt) => option.id === selectedOpt.id}
       loading={isLoading}
       disabled={disabled || isLoading}
@@ -95,7 +98,7 @@ export function EmployeeSelect({
               {getInitials(employee.firstName, employee.lastName)}
             </Avatar>
             <Box sx={{ minWidth: 0 }}>
-              <Typography variant="body2">{`${employee.firstName} ${employee.lastName}`}</Typography>
+              <Typography variant="body2">{formatPersonName(employee.firstName, employee.lastName)}</Typography>
               {employee.services.length > 0 && (
                 <Typography
                   variant="caption"
@@ -113,8 +116,8 @@ export function EmployeeSelect({
       renderInput={(params) => (
         <TextField
           {...params}
-          label="Empleado"
-          placeholder="Seleccioná un empleado"
+          label={labels.employee.One}
+          placeholder={`Seleccioná un ${labels.employee.one}`}
           error={!!error}
           helperText={error}
           required={required}

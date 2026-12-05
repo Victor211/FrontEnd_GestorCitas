@@ -17,7 +17,12 @@ export interface Appointment {
   serviceDurationMinutes: number;
   servicePrice: number;
   startAt: string;
+  /** Fin del tramo completo (ya incluye todas las unidades). */
   endAt: string;
+  /** Cantidad de unidades reservadas (horas o bloques). Siempre 1 en turnos. */
+  units?: number;
+  /** Precio del servicio × unidades. */
+  totalPrice?: number;
   status: AppointmentStatus;
   notes: string | null;
   createdAt: string;
@@ -29,6 +34,8 @@ export interface CreateAppointmentRequest {
   employeeId: number;
   serviceId: number;
   startAt: string;
+  /** Solo en alquiler de espacios (1–6). Se omite en turnos. */
+  units?: number;
   notes?: string;
 }
 
@@ -55,5 +62,6 @@ export interface AppointmentFormValues {
   employeeId: number;
   serviceId: number;
   startAt: string;
+  units: number;
   notes: string;
 }
